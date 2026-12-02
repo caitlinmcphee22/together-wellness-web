@@ -55,7 +55,11 @@ export function Acknowledgement({ text }: { text: string }) {
           }
         }}
       >
-        <p className="tw-ack-text">{text}</p>
+        <p className="tw-ack-text">
+          {text.split(/(?<=\.)\s+/).map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
         <span className="sr-only">Press Escape or select anywhere to close.</span>
       </div>
     </>
