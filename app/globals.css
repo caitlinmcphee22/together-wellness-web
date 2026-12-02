@@ -6,7 +6,7 @@
 
 :root {
   --bone: #F9F7EE;
-  --ink: #2B2A26;
+  --ink: #000000;
   --sage: #C4C4B8;
   --cornflower: #7D8F9B;
   --nude: #E6C9BB;
@@ -46,7 +46,7 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 @keyframes twToWhite { from { color: var(--ink); } to { color: #FFFFFF; } }
 .tw-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: var(--bone); }
 .tw-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: twFade 1.4s ease-out 1.6s both; }
-.tw-hero-shade { position: absolute; inset: 0; background: rgba(43, 42, 38, .22); animation: twFade 1.4s ease-out 1.6s both; }
+.tw-hero-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, .22); animation: twFade 1.4s ease-out 1.6s both; }
 .tw-hero-inner { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 30px; }
 .tw-hero-logo { margin: 0; line-height: 1; animation: twIn 1s cubic-bezier(.2, .7, .2, 1) .3s both, twToWhite .9s ease-out 1.8s both; }
 .tw-header-in { animation: twFade .6s ease-out 2.5s both; }
@@ -70,7 +70,7 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 .tw-float-logo.is-on { opacity: 1; }
 
 /* Menu panel */
-.tw-scrim { position: fixed; inset: 0; z-index: 30; border: 0; padding: 0; background: rgba(43, 42, 38, .28); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .25s ease-out, visibility 0s linear .25s; cursor: pointer; }
+.tw-scrim { position: fixed; inset: 0; z-index: 30; border: 0; padding: 0; background: rgba(0, 0, 0, .28); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .25s ease-out, visibility 0s linear .25s; cursor: pointer; }
 .tw-scrim.is-open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .25s ease-out, visibility 0s; }
 .tw-panel { position: fixed; top: 0; bottom: 0; left: 0; z-index: 40; width: min(420px, 100%); background: var(--bone); color: var(--ink); transform: translateX(-102%); transition: transform .3s ease-out; overflow-y: auto; visibility: hidden; }
 .tw-panel.is-open { transform: none; visibility: visible; }
