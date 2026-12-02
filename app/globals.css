@@ -230,6 +230,7 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
   /* Inputs render at 12px but are 16px underneath, so iPhones don't zoom on tap */
   .tw-finput { font-size: 16px; width: 133.34%; border-bottom: 0; transform: scale(.75); transform-origin: 0 100%; }
   .tw-foot-links a, .tw-footer a { display: inline-flex; align-items: center; min-height: 32px; }
+  .tw-footer .tw-foot-links .tw-ack-link { min-height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -287,6 +288,7 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 
 /* Acknowledgement of Country: footer link and full-screen overlay */
 .tw-ack-link { display: inline-flex; align-items: center; min-height: 32px; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.tw-foot-links .tw-ack-link { min-height: 0; align-self: flex-start; text-align: left; line-height: inherit; }
 .tw-ack-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tw-ack-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 40px 30px; background: var(--bone); color: var(--ink); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
 .tw-ack-overlay.is-open { opacity: 1; visibility: visible; transition: opacity .4s ease; }

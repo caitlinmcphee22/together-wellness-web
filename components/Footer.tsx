@@ -45,9 +45,6 @@ export function Footer({ settings }: { settings: Settings }) {
         <div className="tw-foot-grid">
           <div className="tw-foot-col">
             <div>
-              <div style={{ margin: '0 0 40px' }}>
-                <Acknowledgement text={settings.acknowledgement} />
-              </div>
               <div className="tw-foot-links">
                 <div>
                   {policyLinks.map((l) => (
@@ -58,6 +55,7 @@ export function Footer({ settings }: { settings: Settings }) {
                   {settings.phone ? <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>Call</a> : null}
                   <a href={`mailto:${settings.email}`}>Email</a>
                   <a href={settings.instagram}>Instagram</a>
+                  <Acknowledgement text={settings.acknowledgement} />
                 </div>
               </div>
             </div>
