@@ -5,7 +5,7 @@
 @font-face { font-family: "Century Book Condensed"; src: url("/fonts/CenturyBookCondensed.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
-  --bone: #F9F7EE;
+  --bone: #FFFFFF;
   --ink: #2B2A26;
   --sage: #C4C4B8;
   --cornflower: #7D8F9B;
