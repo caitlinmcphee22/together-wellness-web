@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { Acknowledgement } from './Acknowledgement'
 import type { Settings } from '@/content/types'
 import { policyLinks } from '@/content/site'
 
@@ -44,7 +45,9 @@ export function Footer({ settings }: { settings: Settings }) {
         <div className="tw-foot-grid">
           <div className="tw-foot-col">
             <div>
-              <p style={{ margin: '0 0 40px', maxWidth: 470 }}>{settings.acknowledgement}</p>
+              <div style={{ margin: '0 0 40px' }}>
+                <Acknowledgement text={settings.acknowledgement} />
+              </div>
               <div className="tw-foot-links">
                 <div>
                   {policyLinks.map((l) => (
