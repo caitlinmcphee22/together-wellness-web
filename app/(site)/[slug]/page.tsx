@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Blocks, Hero, PolicyBody } from '@/components/Blocks'
+import { OurSpaceWeather } from '@/components/OurSpaceWeather'
 import { getPage, getPolicy, getSettings, getTeam, pageSlugs, policySlugs } from '@/lib/content'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -38,6 +39,7 @@ export default async function Page({ params }: Params) {
     <>
       <Hero image={page.hero} />
       <Blocks blocks={page.blocks} settings={settings} team={team} />
+      {slug === 'our-space' && <OurSpaceWeather />}
     </>
   )
 }

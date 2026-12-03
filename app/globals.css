@@ -297,3 +297,90 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 .tw-ack-text span { display: block; text-wrap: balance; }
 @media (max-width: 700px) { .tw-ack-overlay { padding: 32px 20px; } }
 @media (prefers-reduced-motion: reduce) { .tw-ack-overlay, .tw-ack-overlay.is-open { transition: none; } }
+
+/* Weather pop-up: Mosman Park, next five days, in Cornflower. Floats in the lower right corner. */
+.tw-weather {
+  position: fixed;
+  right: 30px;
+  bottom: 33vh;
+  z-index: 25;
+  width: 220px;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+  background: #7d8f9b;
+  color: #000000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.5s;
+}
+.tw-weather.is-in {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tw-weather-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.tw-weather-head p {
+  margin: 0;
+  font-family: var(--century);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tw-weather-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -14px -14px -14px 0;
+  padding: 0 14px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.tw-weather-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tw-weather-days li {
+  display: grid;
+  grid-template-columns: 1fr 30px 36px;
+  align-items: center;
+  font-family: var(--whyte);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tw-weather-days svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.tw-weather-t {
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .tw-weather {
+    right: 20px;
+    bottom: 33svh;
+    width: 200px;
+    padding: 12px 16px 14px;
+  }
+  .tw-weather-days li {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-weather,
+  .tw-weather.is-in {
+    transition: none;
+  }
+}
