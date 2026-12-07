@@ -37,7 +37,9 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 .sec { padding: 0 var(--gutter); }
 .pt-120 { padding-top: 120px; } .pt-140 { padding-top: 140px; }
 .pb-48 { padding-bottom: 48px; } .pb-60 { padding-bottom: 60px; } .pb-120 { padding-bottom: 120px; } .pb-140 { padding-bottom: 140px; } .pb-160 { padding-bottom: 160px; } .pb-180 { padding-bottom: 180px; }
-.ruled { border-top: 1px solid var(--sage); padding-top: 40px; }
+/* Section lines sit inside the gutter, the same width as the lines around the brand message and footer */
+.ruled { position: relative; padding-top: 40px; }
+.ruled::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--sage); }
 
 /* Intro: logotype on Bone, then the image fades in and the logotype turns Bone, then the header */
 @keyframes twIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
