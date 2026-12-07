@@ -37,9 +37,8 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 .sec { padding: 0 var(--gutter); }
 .pt-120 { padding-top: 120px; } .pt-140 { padding-top: 140px; }
 .pb-48 { padding-bottom: 48px; } .pb-60 { padding-bottom: 60px; } .pb-120 { padding-bottom: 120px; } .pb-140 { padding-bottom: 140px; } .pb-160 { padding-bottom: 160px; } .pb-180 { padding-bottom: 180px; }
-/* Section lines sit inside the gutter, the same width as the lines around the brand message and footer */
-.ruled { position: relative; padding-top: 40px; }
-.ruled::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--sage); }
+/* Section lines run the full width of the page, as do the lines around the brand message and footer */
+.ruled { border-top: 1px solid var(--sage); padding-top: 40px; }
 
 /* Intro: logotype on Bone, then the image fades in and the logotype turns Bone, then the header */
 @keyframes twIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -171,13 +170,15 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 
 /* Footer */
 .brand-message { margin: 0; max-width: 1380px; font-size: clamp(20px, 2vw, 30px); line-height: 1.3; }
-/* Brand message and footer: two matching Sage lines, inset to the gutter, with equal space either side */
-.tw-bm { padding: 48px var(--gutter); }
-.tw-bm .brand-message { padding-top: 48px; border-top: 1px solid var(--sage); }
-.tw-footer { padding: 0 var(--gutter) 22px; font-size: 14px; line-height: 1.5; } /* same size as the small Century labels in the sections above */
-.tw-fd-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 48px 0; border-top: 1px solid var(--sage); }
+/* Brand message and footer: full-width Sage lines with 40px either side, the same rhythm as every other section */
+.tw-bm { padding: 40px var(--gutter); border-top: 1px solid var(--sage); }
+.tw-footer { padding: 0 var(--gutter) 22px; border-top: 1px solid var(--sage); font-size: 14px; line-height: 1.5; } /* headings match the small Century labels in the sections above */
+.tw-fd-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 40px 0; }
 .tw-fd-col { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; list-style: none; }
-.tw-fd-k { margin: 0 0 8px; font-size: inherit; font-weight: 400; color: var(--muted); }
+.tw-fd-k { margin: 0 0 8px; font-size: inherit; font-weight: 400; color: var(--ink); }
+/* Links and details in Whyte, sentence case, so the lists read quickly; headings stay in Century capitals */
+.tw-fd-l, .tw-fd-col .tw-ack-link, .tw-fd-tick { font-family: var(--whyte) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.tw-footer .tw-finput { font-family: var(--whyte); text-transform: none; letter-spacing: 0; }
 .tw-fd-l { display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
 p.tw-fd-l { cursor: default; }
 a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -194,10 +195,10 @@ a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underli
   .tw-fd-track { display: block; animation: none; }
   .tw-fd-track span[aria-hidden] { display: none; }
 }
-.tw-fd-base { display: flex; justify-content: space-between; gap: 24px; }
+.tw-fd-base { display: flex; justify-content: space-between; gap: 24px; font-size: 12px; } /* small print, one step down */
 .tw-fd-base p { margin: 0; }
 @media (max-width: 1000px) {
-  .tw-fd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding: 36px 0; }
+  .tw-fd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding: 40px 0; }
   .tw-fd-sub { grid-column: 1 / -1; }
 }
 .tw-foot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: stretch; }
@@ -224,10 +225,9 @@ a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underli
   .tw-panel { width: 100%; }
   .tw-panel-body { padding: 4px 20px 18px; }
   .tw-menu-top { margin: -4px -20px 0; padding: 8px 20px; font-size: 13px; }
-  .tw-bm { padding: 28px var(--gutter); }
-  .tw-bm .brand-message { padding-top: 28px; }
+  .tw-bm { padding: 40px var(--gutter); }
   .tw-footer { font-size: 14px; padding-bottom: 24px; }
-  .tw-fd-row { padding: 28px 0 32px; gap: 32px 24px; }
+  .tw-fd-row { padding: 40px 0; gap: 32px 24px; }
   /* Site and Contact side by side, then Information across the full width so Credits sits just above Subscribe */
   .tw-fd-site { order: 1; }
   .tw-fd-contact { order: 2; }
