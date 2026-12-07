@@ -34,7 +34,12 @@ export function Header({ tagline, instagram }: Props) {
       if (logoTimer.current) clearTimeout(logoTimer.current)
       const delay = window.matchMedia('(max-width: 760px)').matches ? 1500 : 600
       logoTimer.current = setTimeout(() => {
-        if (window.scrollY > (window.innerHeight || 800) - 60) setLogoOn(true)
+        const h = window.innerHeight || 800
+        // Stay hidden once the brand message (and the footer after it) is on screen,
+        // so the logo never sits over that text
+        const bm = document.querySelector('.tw-bm')
+        const atEnd = bm ? bm.getBoundingClientRect().top < h : false
+        if (window.scrollY > h - 60 && !atEnd) setLogoOn(true)
       }, delay)
     }
     onScroll()
