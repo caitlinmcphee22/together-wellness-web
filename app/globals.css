@@ -174,16 +174,17 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 /* Brand message and footer: two matching Sage lines, inset to the gutter, with equal space either side */
 .tw-bm { padding: 48px var(--gutter); }
 .tw-bm .brand-message { padding-top: 48px; border-top: 1px solid var(--sage); }
-.tw-footer { padding: 0 var(--gutter) 22px; font-size: 12px; line-height: 1.5; }
+.tw-footer { padding: 0 var(--gutter) 22px; font-size: 14px; line-height: 1.5; } /* same size as the small Century labels in the sections above */
 .tw-fd-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 48px 0; border-top: 1px solid var(--sage); }
 .tw-fd-col { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .tw-fd-k { margin: 0 0 8px; font-size: inherit; font-weight: 400; color: var(--muted); }
-.tw-fd-l { display: inline-flex; align-items: center; min-height: 22px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.tw-fd-l { display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
 p.tw-fd-l { cursor: default; }
 a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tw-fd-col .tw-ack-link { min-height: 22px; line-height: inherit; }
 .tw-fd-sub { grid-column: -2 / -1; }
 .tw-fd-sub .tw-form { max-width: none; }
+.tw-footer .tw-finput, .tw-footer .tw-fsubmit { font-size: 14px; }
 .tw-fd-tick { display: block; width: 100%; min-height: 22px; overflow: hidden; white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .tw-fd-track { display: inline-flex; align-items: center; min-height: 22px; animation: twFdTick 16s linear infinite; }
 .tw-fd-track span { padding-right: 32px; }
@@ -225,7 +226,7 @@ a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underli
   .tw-menu-top { margin: -4px -20px 0; padding: 8px 20px; font-size: 13px; }
   .tw-bm { padding: 28px var(--gutter); }
   .tw-bm .brand-message { padding-top: 28px; }
-  .tw-footer { font-size: 13px; padding-bottom: 24px; }
+  .tw-footer { font-size: 14px; padding-bottom: 24px; }
   .tw-fd-row { padding: 28px 0 32px; gap: 32px 24px; }
   /* Site and Contact side by side, then Information across the full width so Credits sits just above Subscribe */
   .tw-fd-site { order: 1; }
@@ -235,6 +236,8 @@ a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underli
   .tw-fd-sub { order: 4; }
   .tw-fd-l, .tw-fd-tick, .tw-fd-track, .tw-fd-col .tw-ack-link { min-height: 40px; }
   .tw-fd-base { flex-direction: column; gap: 4px; }
+  /* 16px underneath (no zoom on tap), shown at 14px to match the footer */
+  .tw-footer .tw-finput { font-size: 16px; width: 114.29%; transform: scale(.875); }
 
   .pt-140, .pt-120 { padding-top: 88px; }
   .pb-160, .pb-180, .pb-140 { padding-bottom: 88px; }
