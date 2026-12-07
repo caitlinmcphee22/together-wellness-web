@@ -4,11 +4,18 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Acknowledgement } from './Acknowledgement'
 import type { Settings } from '@/content/types'
-import { policyLinks } from '@/content/site'
+import { credits, policyLinks, services } from '@/content/site'
+
+const policyShort: Record<string, string> = {
+  '/membership': 'Membership',
+  '/sustainability': 'Sustainability',
+  '/privacy': 'Privacy',
+}
 
 export function Footer({ settings }: { settings: Settings }) {
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
+  const [showCredits, setShowCredits] = useState(false)
   const year = new Date().getFullYear()
 
   async function subscribe(e: React.FormEvent<HTMLFormElement>) {
@@ -29,61 +36,84 @@ export function Footer({ settings }: { settings: Settings }) {
     setDone(true)
   }
 
-  const Address = ({ className }: { className: string }) => (
-    <div className={`tw-foot-addr ${className}`}>
-      <p>Together Wellness</p>
-      <p>{settings.address}</p>
-    </div>
-  )
-
   return (
     <>
-      <section className="sec ruled pb-60" style={{ paddingTop: 48 }}>
+      <section className="tw-bm">
         <p className="brand-message">{settings.brandMessage}</p>
       </section>
       <footer id="contact" className="tw-footer tw-label">
-        <div className="tw-foot-grid">
-          <div className="tw-foot-col">
-            <div>
-              <div className="tw-foot-links">
-                <div>
-                  {policyLinks.map((l) => (
-                    <Link key={l.href} href={l.href}>{l.label}</Link>
-                  ))}
-                </div>
-                <div>
-                  {settings.phone ? <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>Call</a> : null}
-                  <a href={`mailto:${settings.email}`}>Email</a>
-                  <a href={settings.instagram}>Instagram</a>
-                  <Acknowledgement text={settings.acknowledgement} />
-                </div>
-              </div>
-            </div>
-            <Address className="tw-hide-sm" />
+        <div className="tw-fd-row">
+          <ul className="tw-fd-col tw-fd-site">
+            <li><h2 className="tw-fd-k">Site</h2></li>
+            {services.map((s) => (
+              <li key={s.href}><Link className="tw-fd-l" href={s.href}>{s.label}</Link></li>
+            ))}
+            <li><Link className="tw-fd-l" href="/our-space">Our Space</Link></li>
+            <li><Link className="tw-fd-l" href="/book-now">Book now</Link></li>
+          </ul>
+
+          <ul className="tw-fd-col tw-fd-info">
+            <li className="tw-fd-head"><h2 className="tw-fd-k">Information</h2></li>
+            {policyLinks.map((l) => (
+              <li key={l.href}><Link className="tw-fd-l" href={l.href}>{policyShort[l.href] ?? l.label}</Link></li>
+            ))}
+            <li><Acknowledgement text={settings.acknowledgement} /></li>
+            <li className="tw-fd-cred">
+              {showCredits ? (
+                <button
+                  type="button"
+                  className="tw-fd-tick"
+                  aria-expanded="true"
+                  aria-label={`Credits. ${credits.join('. ')}. Select to close.`}
+                  onClick={() => setShowCredits(false)}
+                >
+                  <span className="tw-fd-track">
+                    {credits.map((c) => <span key={c}>{c}</span>)}
+                    {credits.map((c) => <span key={`${c}-again`} aria-hidden="true">{c}</span>)}
+                  </span>
+                </button>
+              ) : (
+                <button type="button" className="tw-fd-l" aria-expanded="false" onClick={() => setShowCredits(true)}>
+                  Credits
+                </button>
+              )}
+            </li>
+          </ul>
+
+          <ul className="tw-fd-col tw-fd-contact">
+            <li><h2 className="tw-fd-k">Contact</h2></li>
+            <li><p className="tw-fd-l">{settings.address}</p></li>
+            <li><a className="tw-fd-l" href={`mailto:${settings.email}`}>Email</a></li>
+            {settings.phone ? (
+              <li><a className="tw-fd-l" href={`tel:${settings.phone.replace(/\s/g, '')}`}>Call</a></li>
+            ) : null}
+            <li><a className="tw-fd-l" href={settings.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+
+          <div id="subscribe" className="tw-fd-sub" style={{ scrollMarginTop: 120 }}>
+            <h2 className="tw-fd-k">Subscribe</h2>
+            <form className="tw-form" onSubmit={subscribe} action={settings.mailchimpAction || undefined} method="post">
+              <label>
+                <span className="sr-only">First name</span>
+                <input className="tw-finput" type="text" name="FNAME" autoComplete="given-name" placeholder="First name" />
+              </label>
+              <label>
+                <span className="sr-only">Email</span>
+                <input className="tw-finput" type="email" name="EMAIL" autoComplete="email" placeholder="Email" required />
+              </label>
+              {done ? (
+                <p style={{ margin: '12px 0 0' }} role="status">Got it. Thanks!</p>
+              ) : (
+                <button type="submit" className="tw-label tw-fsubmit">Submit</button>
+              )}
+              {error ? <p role="alert" style={{ margin: '8px 0 0' }}>{error}</p> : null}
+            </form>
           </div>
-          <div className="tw-foot-col">
-            <div id="subscribe" style={{ scrollMarginTop: 120 }}>
-              <h2 className="tw-label" style={{ margin: '0 0 4px', fontSize: 12 }}>Sign up for occasional updates</h2>
-              <form className="tw-form" onSubmit={subscribe} action={settings.mailchimpAction || undefined} method="post">
-                <label>
-                  <span className="sr-only">First name</span>
-                  <input className="tw-finput" type="text" name="FNAME" autoComplete="given-name" placeholder="First name" />
-                </label>
-                <label>
-                  <span className="sr-only">Email</span>
-                  <input className="tw-finput" type="email" name="EMAIL" autoComplete="email" placeholder="Email" required />
-                </label>
-                {done ? (
-                  <p style={{ margin: '12px 0 0' }} role="status">Got it. Thanks!</p>
-                ) : (
-                  <button type="submit" className="tw-label tw-fsubmit">Submit</button>
-                )}
-                {error ? <p role="alert" style={{ margin: '8px 0 0' }}>{error}</p> : null}
-              </form>
-            </div>
-            <Address className="tw-show-sm" />
-            <p style={{ margin: 0 }}>&copy; {year} Together Wellness</p>
-          </div>
+        </div>
+
+        <div className="tw-fd-base">
+          <p>&copy; {year} Together Wellness</p>
+          <p>Modern Physiotherapy, Pilates and Wellness</p>
         </div>
       </footer>
     </>

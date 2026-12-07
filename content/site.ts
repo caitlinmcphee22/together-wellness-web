@@ -47,6 +47,9 @@ export const team: TeamMember[] = [
 
 export const panelColours = { sage: '#C4C4B8', cornflower: '#7D8F9B', nude: '#E6C9BB' } as const
 
+// Footer credits: shown as a moving line when "Credits" is selected
+export const credits = ['Brand identity: A Friend of Mine', 'Interior design: Pattern Studio']
+
 export const policyLinks = [
   { label: 'T’s & C’s', href: '/terms' },
   { label: 'FAQ', href: '/faq' },

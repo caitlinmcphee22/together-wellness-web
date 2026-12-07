@@ -169,7 +169,35 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
 
 /* Footer */
 .brand-message { margin: 0; max-width: 1380px; font-size: clamp(20px, 2vw, 30px); line-height: 1.3; }
-.tw-footer { border-top: 1px solid var(--sage); padding: 40px 30px 36px; font-size: 12px; line-height: 1.5; }
+/* Brand message and footer: two matching Sage lines, inset to the gutter, with equal space either side */
+.tw-bm { padding: 48px var(--gutter); }
+.tw-bm .brand-message { padding-top: 48px; border-top: 1px solid var(--sage); }
+.tw-footer { padding: 0 var(--gutter) 22px; font-size: 12px; line-height: 1.5; }
+.tw-fd-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding: 48px 0; border-top: 1px solid var(--sage); }
+.tw-fd-col { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.tw-fd-k { margin: 0 0 8px; font-size: inherit; font-weight: 400; color: var(--muted); }
+.tw-fd-l { display: inline-flex; align-items: center; min-height: 22px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+p.tw-fd-l { cursor: default; }
+a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tw-fd-col .tw-ack-link { min-height: 22px; line-height: inherit; }
+.tw-fd-sub { grid-column: -2 / -1; }
+.tw-fd-sub .tw-form { max-width: none; }
+.tw-fd-tick { display: block; width: 100%; min-height: 22px; overflow: hidden; white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.tw-fd-track { display: inline-flex; align-items: center; min-height: 22px; animation: twFdTick 16s linear infinite; }
+.tw-fd-track span { padding-right: 32px; }
+.tw-fd-tick:hover .tw-fd-track, .tw-fd-tick:focus-visible .tw-fd-track { animation-play-state: paused; }
+@keyframes twFdTick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tw-fd-tick { white-space: normal; -webkit-mask-image: none; mask-image: none; }
+  .tw-fd-track { display: block; animation: none; }
+  .tw-fd-track span[aria-hidden] { display: none; }
+}
+.tw-fd-base { display: flex; justify-content: space-between; gap: 24px; }
+.tw-fd-base p { margin: 0; }
+@media (max-width: 1000px) {
+  .tw-fd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding: 36px 0; }
+  .tw-fd-sub { grid-column: 1 / -1; }
+}
 .tw-foot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: stretch; }
 .tw-foot-col { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .tw-foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 520px; }
@@ -194,7 +222,18 @@ a.tw-tile:hover .tw-caption, a.tw-card-link:hover span { text-decoration: underl
   .tw-panel { width: 100%; }
   .tw-panel-body { padding: 4px 20px 18px; }
   .tw-menu-top { margin: -4px -20px 0; padding: 8px 20px; font-size: 13px; }
-  .tw-footer { padding-left: 20px; padding-right: 20px; }
+  .tw-bm { padding: 28px var(--gutter); }
+  .tw-bm .brand-message { padding-top: 28px; }
+  .tw-footer { font-size: 13px; padding-bottom: 24px; }
+  .tw-fd-row { padding: 28px 0 32px; gap: 32px 24px; }
+  /* Site and Contact side by side, then Information across the full width so Credits sits just above Subscribe */
+  .tw-fd-site { order: 1; }
+  .tw-fd-contact { order: 2; }
+  .tw-fd-info { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .tw-fd-info .tw-fd-head, .tw-fd-info .tw-fd-cred { grid-column: 1 / -1; }
+  .tw-fd-sub { order: 4; }
+  .tw-fd-l, .tw-fd-tick, .tw-fd-track, .tw-fd-col .tw-ack-link { min-height: 40px; }
+  .tw-fd-base { flex-direction: column; gap: 4px; }
 
   .pt-140, .pt-120 { padding-top: 88px; }
   .pb-160, .pb-180, .pb-140 { padding-bottom: 88px; }
