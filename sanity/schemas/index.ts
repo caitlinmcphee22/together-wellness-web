@@ -385,6 +385,15 @@ export const siteSettings = defineType({
     defineField({ name: 'email', type: 'string' }),
     defineField({ name: 'instagram', type: 'url' }),
     defineField({ name: 'mailchimpAction', title: 'Mailchimp form action URL', type: 'url', description: 'From Mailchimp: Audience › Signup forms › Embedded forms. Paste the form "action" URL.' }),
+    defineField({
+      name: 'footerStyle',
+      title: 'Footer style',
+      type: 'string',
+      description: 'Standard has the plain Subscribe form. Together Community adds the community card panel: switch it on when the card campaign starts.',
+      options: { list: [{ title: 'Standard', value: 'standard' }, { title: 'Together Community (card campaign)', value: 'community' }], layout: 'radio' },
+      initialValue: 'standard',
+    }),
+    defineField({ name: 'communityLink', title: 'Community artwork project link', type: 'url', description: 'Optional. Where "The community artwork project" in the Together Community footer goes, for example an Instagram post or a page about the campaign.' }),
     defineField({ name: 'momenceEmbed', title: 'Momence timetable embed code', type: 'text', rows: 6 }),
     defineField({
       name: 'popup',

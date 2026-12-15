@@ -17,6 +17,8 @@ export function Footer({ settings }: { settings: Settings }) {
   const [error, setError] = useState('')
   const [showCredits, setShowCredits] = useState(false)
   const year = new Date().getFullYear()
+  // Switched in Sanity (Site settings > Footer style). The community version is for the card campaign.
+  const community = settings.footerStyle === 'community'
 
   async function subscribe(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -42,7 +44,7 @@ export function Footer({ settings }: { settings: Settings }) {
         <p className="brand-message">{settings.brandMessage}</p>
       </section>
       <footer id="contact" className="tw-footer tw-label">
-        <div className="tw-fd-row">
+        <div className={community ? 'tw-fd-row tw-fd-row-community' : 'tw-fd-row'}>
           <ul className="tw-fd-col tw-fd-site">
             <li><h2 className="tw-fd-k">Site</h2></li>
             {services.map((s) => (
@@ -90,8 +92,12 @@ export function Footer({ settings }: { settings: Settings }) {
             <li><a className="tw-fd-l" href={settings.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
 
-          <div id="subscribe" className="tw-fd-sub" style={{ scrollMarginTop: 120 }}>
-            <h2 className="tw-fd-k">Subscribe</h2>
+          <div id="subscribe" className={community ? 'tw-fd-sub tw-fd-community' : 'tw-fd-sub'} style={{ scrollMarginTop: 120 }}>
+            <div className="tw-fd-community-main">
+            <h2 className="tw-fd-k">{community ? 'Together Community' : 'Subscribe'}</h2>
+            {community ? (
+              <p className="tw-fd-intro">Be part of something. Together. Be the first to hear about our opening, memberships and what&rsquo;s to come.</p>
+            ) : null}
             <form className="tw-form" onSubmit={subscribe} action={settings.mailchimpAction || undefined} method="post">
               <label>
                 <span className="sr-only">First name</span>
@@ -108,6 +114,19 @@ export function Footer({ settings }: { settings: Settings }) {
               )}
               {error ? <p role="alert" style={{ margin: '8px 0 0' }}>{error}</p> : null}
             </form>
+            {community ? (
+              <p className="tw-fd-note">
+                What does wellness mean to you? Draw yours on a blank Together Wellness card.{' '}
+                {settings.communityLink ? <a href={settings.communityLink}>The community artwork project</a> : null}
+              </p>
+            ) : null}
+            </div>
+            {community ? (
+              <div className="tw-fd-stack" aria-hidden="true">
+                <img className="b1" src="/images/cards/card-plant.jpg" alt="" />
+                <img className="b2" src="/images/cards/card-stretch.jpg" alt="" />
+              </div>
+            ) : null}
           </div>
         </div>
 

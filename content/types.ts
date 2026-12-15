@@ -125,6 +125,8 @@ export type Settings = {
   email: string
   instagram: string
   mailchimpAction?: string
+  footerStyle?: 'standard' | 'community'
+  communityLink?: string
   momenceEmbed?: string
   popup?: {
     enabled?: boolean
