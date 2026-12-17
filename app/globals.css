@@ -336,14 +336,15 @@ a.tw-fd-l:hover, button.tw-fd-l:hover { text-decoration: underline; text-underli
 .tw-pop-close:hover, .tw-pop-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tw-pop-body { margin: 32px 0 40px; font-family: var(--whyte); font-size: clamp(22px, 2.1vw, 28px); line-height: 1.3; max-width: 30ch; }
 .tw-pop-cta { margin: auto 0 -15px; align-self: flex-start; display: inline-block; padding: 15px 0; color: var(--ink); text-decoration: none; }
-.tw-pop-img { position: relative; aspect-ratio: 4 / 5; align-self: end; overflow: hidden; }
+/* Desktop: the image runs from the top of the body copy down to the Subscribe line */
+.tw-pop-img { position: relative; align-self: stretch; margin-top: 54px; min-height: 0; overflow: hidden; }
 .tw-pop-img img { object-fit: cover; }
 @media (max-width: 760px) {
   .tw-pop-wrap { padding: 20px; }
   .tw-pop { --pad: 20px; grid-template-columns: 1fr; gap: 24px; max-height: calc(100svh - 40px); overflow-y: auto; }
   .tw-pop-text { min-height: 0; }
   .tw-pop-heading, .tw-pop-close, .tw-pop-cta { font-size: 13px; }
-  .tw-pop-img { aspect-ratio: 3 / 2; order: -1; margin-top: 33px; }
+  .tw-pop-img { aspect-ratio: 3 / 2; align-self: auto; order: -1; margin-top: 33px; }
   .tw-pop-body { margin: 16px 0 24px; font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .tw-pop, .tw-pop-scrim { transition: none; } }
