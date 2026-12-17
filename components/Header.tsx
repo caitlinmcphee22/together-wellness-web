@@ -29,10 +29,10 @@ export function Header({ tagline, instagram }: Props) {
       setPastHero(past)
       lastY.current = y
       // Homepage only: the logo reappears in the centre after scrolling stops
-      // (600ms on desktop, 1.5s on phones)
+      // (2s on desktop, 3s on phones)
       setLogoOn(false)
       if (logoTimer.current) clearTimeout(logoTimer.current)
-      const delay = window.matchMedia('(max-width: 760px)').matches ? 1500 : 600
+      const delay = window.matchMedia('(max-width: 760px)').matches ? 3000 : 2000
       logoTimer.current = setTimeout(() => {
         const h = window.innerHeight || 800
         // Stay hidden once the brand message (and the footer after it) is on screen,
